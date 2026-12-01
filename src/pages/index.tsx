@@ -1,6 +1,5 @@
 import { buttonClass } from "@/components/Button";
 import DeviceFrame, { DeviceFrameVariant } from "@/components/DeviceFrame";
-import LabCard from "@/components/LabCard";
 import Panel from "@/components/Panel";
 import TechCarousel from "@/components/TechCarousel";
 import { TagList } from "@/components/TechTag";
@@ -23,7 +22,7 @@ export default function Home() {
     <MainLayout title="Home">
       <section
         aria-labelledby="hero-title"
-        className="grid items-center gap-12 pt-12 pb-16 lg:grid-cols-[1.35fr_1fr] lg:pt-[72px]"
+        className="grid items-center gap-12 pt-12 pb-16 lg:pt-[72px]"
       >
         <div className="grid min-w-0 gap-6">
           <p className="font-mono text-label font-semibold uppercase text-primary-text">
@@ -46,26 +45,6 @@ export default function Home() {
               {t("contact_me")}
             </Link>
           </div>
-        </div>
-        <div className="grid min-w-0 gap-3">
-          <p className="font-mono text-label font-semibold uppercase text-primary-text">
-            {t("home.new_labs")}
-          </p>
-          <LabCard
-            number={t("chef.number")}
-            badges={[{ label: t("labs.status_new"), highlight: true }]}
-            title={t("chef.name")}
-            text={t("chef.short")}
-            specs={[
-              { label: t("labs.input"), value: t("chef.input") },
-              { label: t("labs.output"), value: t("chef.output") },
-            ]}
-            cta={t("labs.try")}
-            href="/labs/chef"
-          />
-          <Link href="/labs" className={buttonClass("ghost", "justify-self-start")}>
-            {t("home.all_labs")}
-          </Link>
         </div>
       </section>
 
