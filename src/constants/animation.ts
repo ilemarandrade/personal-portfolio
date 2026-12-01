@@ -1,76 +1,18 @@
+const EASE_OUT = [0, 0, 0.2, 1] as const;
+
 const animation = {
-  enterTextFromBottom: {
-    name: "enterTextFromBottom",
-    variants: {
-      firstBox: {
-        variants: {
-          enterTextFromBottom: {
-            opacity: 0,
-            top: "100px",
-            transition: { duration: 0.2 },
-          },
-        },
-      },
-      secondBox: {
-        variants: {
-          enterTextFromBottom: {
-            opacity: 1,
-            top: "0px",
-            transition: { duration: 0.2 },
-          },
-        },
-        initial: { top: "10%", opacity: 0 },
-      },
+  pageEnter: {
+    initial: { opacity: 0, y: 12 },
+    animate: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.28, ease: EASE_OUT },
     },
   },
-  worksWithMobileExample: {
-    name: "worksWithMobileExample",
-    variants: {
-      textBox: {
-        variants: {
-          worksWithMobileExample: {
-            opacity: 0,
-          },
-        },
-        initial: {
-          opacity: 1,
-        },
-      },
-      img: {
-        variants: {
-          worksWithMobileExample: {
-            scale: 0.9,
-            y: -120,
-          },
-        },
-        initial: {
-          scale: 1,
-          y: 12,
-        },
-      },
-      imgTablet: {
-        variants: {
-          worksWithMobileExample: {
-            scale: 0.9,
-            y: -120,
-          },
-        },
-        initial: {
-          scale: 1,
-          y: 12,
-        },
-      },
-      seeMore: {
-        variants: {
-          worksWithMobileExample: {
-            opacity: 1,
-          },
-        },
-        initial: {
-          opacity: 0,
-        },
-      },
-    },
+  fade: {
+    initial: { opacity: 0 },
+    animate: { opacity: 1, transition: { duration: 0.16 } },
+    exit: { opacity: 0, transition: { duration: 0.09 } },
   },
 };
 export default animation;
