@@ -85,7 +85,7 @@ Pega esto en Claude Code dentro de este repo, reemplazando los placeholders:
 Quiero implementar el rebrand neubrutalista diseñado en Claude Design.
 
 Fuentes del diseño:
-- Diseño: <LINK_DEL_DISEÑO_EN_CLAUDE_AI o ruta docs/design/export/>
+- Diseño: https://claude.ai/artifact/GBPM2Q1fFovQQGcNXig6Yg https://claude.ai/artifact/MZyR89W4BmVVQqmrxdbomd
 - Tokens y createTheme: docs/design/tokens.md
 - Capturas (si hay): docs/design/screens/
 - Prompts usados: docs/design/claude-design-prompts.md
