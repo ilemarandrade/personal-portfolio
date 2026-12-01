@@ -25,7 +25,7 @@ No hay suite de tests; la verificación es `pnpm build` + `pnpm lint`.
 
 ## Arquitectura
 
-- `src/pages/` — rutas. Todas las páginas envuelven su contenido en `MainLayout` (`src/layout/MainLayout.tsx`: header, `main` con `max-w-page` y footer) con `title`; el título grande va con `PageHero`. `_app.tsx` carga fuentes, `MotionConfig` y hace scroll al top en cada cambio de ruta. `/labs` lista laboratorios y `/labs/chef` usa `LabTemplate` (reutilizable) con datos mock de `src/constants/chefMock.ts`.
+- `src/pages/` — rutas. Todas las páginas envuelven su contenido en `MainLayout` (`src/layout/MainLayout.tsx`: header, `main` con `max-w-page` y footer) con `title`; el título grande va con `PageHero`. `_app.tsx` carga fuentes, `MotionConfig` y hace scroll al top en cada cambio de ruta. El chef personal ya no vive aquí: es la micro app `chef-personal` (repo y subdominio propios) y se muestra como proyecto en `myProjects.ts`.
 - `src/constants/` — todo el contenido del sitio es estático y vive aquí (proyectos, galería, menú, traducciones). No hay backend.
 - `src/components/` — un folder por componente con barrel `index.ts`. Estilos con clases de Tailwind en el mismo TSX; las variantes se resuelven con un `Record` (ver `Button`). Sin variantes `dark:`: el tema cambia las variables, no las clases.
 - Path alias `@/*` → `./src/*`. Usar siempre el alias.
@@ -55,6 +55,8 @@ Nunca escribir variantes de Framer Motion inline: añadirlas al objeto `animatio
 - Design system "Ilemar Brutal": bordes 3px, sombras duras sin blur (`shadow-hard-*`), radio 0, colores planos por rol (`bg-primary text-on-primary`, `bg-surface text-ink`, `text-fg`). El naranja nunca lleva texto blanco.
 - Tema claro **Brasa** y oscuro **Carbón** (`data-theme` en `<html>`, sin atributo sigue `prefers-color-scheme`); `ThemeToggle` guarda en `localStorage` y `_document` lo aplica antes del primer pintado.
 - `@theme` resetea colores, sombras, radios y fuentes de Tailwind: solo existen los roles del sistema. No usar valores arbitrarios de color/sombra; si falta un rol, añadirlo en `globals.css`.
+- Design system en Claude: https://claude.ai/artifact/GBPM2Q1fFovQQGcNXig6Yg (canvas de diseño: https://claude.ai/artifact/MZyR89W4BmVVQqmrxdbomd).
+- Los tokens y componentes base se replican en el repo `chef-personal` (misma estética, Vite + React): al cambiar un token aquí, replicarlo allá.
 - Fuentes por `next/font` (Bricolage Grotesque display, Space Grotesk texto, JetBrains Mono etiquetas) en `_app.tsx`.
 - Contenido con texto nunca con altura fija; responsive con variantes (`sm:`, `md:`, `lg:`).
 
