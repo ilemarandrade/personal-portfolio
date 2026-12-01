@@ -28,6 +28,15 @@ const en = {
     },
   },
   projects: {
+    chef_personal: {
+      first_paragraph: `A micro app with its own repository and deployment: take a photo of the ingredients you have and get a step-by-step recipe.
+
+For now it runs on sample data, with no AI called yet; the flow is ready for a vision model to detect the ingredients and an LLM to suggest the recipe.
+
+- Vite, React 19 and Tailwind CSS v4
+- Same design system as this portfolio
+- English and Spanish, light and dark themes`,
+    },
     wallet: {
       first_paragraph:
         "Develop a web app in order to record income and expenses, keep track of the user's movement history and eliminate erroneous movements by restoring the corresponding balance, you can enjoy this service with a simple registration on the platform and then login, It is also a multilanguage app which has English and Spanish.",

@@ -28,6 +28,15 @@ const es = {
     },
   },
   projects: {
+    chef_personal: {
+      first_paragraph: `Una micro app con su propio repositorio y despliegue: haz una foto de los ingredientes que tienes y obtén una receta paso a paso.
+
+Por ahora funciona con datos de ejemplo, sin llamar a ninguna IA; el flujo está listo para que un modelo con visión detecte los ingredientes y un LLM proponga la receta.
+
+- Vite, React 19 y Tailwind CSS v4
+- El mismo sistema de diseño de este portafolio
+- Español e inglés, temas claro y oscuro`,
+    },
     wallet: {
       first_paragraph:
         "Desarrolle una app web con el fin de registrar ingresos y gastos, tener un seguimiento del historial de los movimientos del usuario y eliminar movimientos erróneos restableciendo el saldo correspondiente, se puede disfrutar de dicho servicio con un simple registro en la plataforma y seguidamente hacer login, además es una app multiidioma el cual posee ingles y español.",

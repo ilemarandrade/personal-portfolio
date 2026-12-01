@@ -31,6 +31,28 @@ export interface IProject {
 }
 const myProjects: IProject[] = [
   {
+    name: "Chef personal",
+    slug: "chef-personal",
+    link: "/works/chef-personal",
+    environment: "VITE REACT WEB",
+    category: ProjectCategory.personal,
+    description: ["projects.chef_personal.first_paragraph"],
+    isMarkdown: true,
+    dependencies: [
+      {
+        environment: "Frontend",
+        tools: [
+          "react",
+          "react-dom",
+          "vite",
+          "typescript",
+          "tailwindcss",
+          "framer-motion",
+        ],
+      },
+    ],
+  },
+  {
     name: "Eventezer Admin",
     slug: "eventezer-admin",
     link: "/works/eventezer-admin",
