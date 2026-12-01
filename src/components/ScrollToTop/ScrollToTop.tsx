@@ -1,34 +1,13 @@
-import { styled } from "@mui/material";
-import { motion, AnimatePresence } from "framer-motion";
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import animation from "@/constants/animation";
+import useTranslation from "@/hooks/useTranslation";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-
-const Button = styled(motion.button)(
-  ({ theme }) => `
-  position: fixed;
-  bottom: 32px;
-  right: 32px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 2px solid ${theme.palette.primary.main};
-  background: #111111;
-  color: ${theme.palette.primary.main};
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  &:hover {
-    background: ${theme.palette.primary.main};
-    color: #111111;
-  }
-`
-);
+import { ArrowUpIcon } from "../Icons";
 
 const SCROLL_THRESHOLD = 400;
 
 const ScrollToTop = () => {
+  const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -40,16 +19,15 @@ const ScrollToTop = () => {
   return (
     <AnimatePresence>
       {visible && (
-        <Button
+        <motion.button
+          type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.5 }}
-          transition={{ duration: 0.2 }}
-          aria-label="Scroll to top"
+          aria-label={t("nav.scroll_top")}
+          {...animation.fade}
+          className="fixed right-4 bottom-4 z-20 grid size-12 place-items-center border-3 border-line bg-surface text-ink shadow-hard-sm press focus-ring sm:right-8 sm:bottom-8"
         >
-          <KeyboardArrowUpIcon />
-        </Button>
+          <ArrowUpIcon />
+        </motion.button>
       )}
     </AnimatePresence>
   );
