@@ -38,6 +38,8 @@ const myProjects: IProject[] = [
     category: ProjectCategory.personal,
     description: ["projects.chef_personal.first_paragraph"],
     isMarkdown: true,
+    link_external: "https://chef-personal.swordvoice.com/",
+    link_github: "https://github.com/ilemarandrade/chef-personal",
     dependencies: [
       {
         environment: "Frontend",
@@ -48,6 +50,31 @@ const myProjects: IProject[] = [
           "typescript",
           "tailwindcss",
           "framer-motion",
+          "browser-image-compression",
+        ],
+      },
+      {
+        environment: "Tooling",
+        tools: [
+          "@vitejs/plugin-react",
+          "@tailwindcss/vite",
+          "eslint",
+          "typescript-eslint",
+          "eslint-plugin-react-hooks",
+        ],
+      },
+      {
+        environment: "Backend",
+        tools: [
+          "express",
+          "typescript",
+          "langchain",
+          "@langchain/langgraph",
+          "@langchain/openai",
+          "@tavily/core",
+          "multer",
+          "express-rate-limit",
+          "langsmith",
         ],
       },
     ],
