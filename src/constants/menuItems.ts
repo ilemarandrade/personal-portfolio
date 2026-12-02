@@ -7,9 +7,5 @@ const menuItems = [
     to: "/works",
     label: "works",
   },
-  // {
-  //   to: "/resume",
-  //   label: "Resume",
-  // },
 ];
 export default menuItems;

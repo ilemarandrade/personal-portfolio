@@ -31,6 +31,57 @@ export interface IProject {
 }
 const myProjects: IProject[] = [
   {
+    name: "Chef personal",
+    slug: "chef-personal",
+    link: "/works/chef-personal",
+    environment: "VITE REACT WEB",
+    category: ProjectCategory.personal,
+    description: ["projects.chef_personal.first_paragraph"],
+    isMarkdown: true,
+    link_external: "https://chef-personal.swordvoice.com/",
+    link_github: "https://github.com/ilemarandrade/chef-personal",
+    dependencies: [
+      {
+        environment: "Frontend",
+        tools: [
+          "react",
+          "react-dom",
+          "vite",
+          "typescript",
+          "tailwindcss",
+          "framer-motion",
+          "browser-image-compression",
+        ],
+      },
+      {
+        environment: "Tooling",
+        tools: [
+          "@vitejs/plugin-react",
+          "@tailwindcss/vite",
+          "eslint",
+          "typescript-eslint",
+          "eslint-plugin-react-hooks",
+        ],
+      },
+      {
+        environment: "AI",
+        tools: [
+          "langchain",
+          "@langchain/langgraph",
+          "@langchain/openai",
+          "openai-vision",
+          "tool-calling",
+          "@tavily/core",
+          "langsmith",
+        ],
+      },
+      {
+        environment: "Backend",
+        tools: ["express", "typescript", "multer", "express-rate-limit"],
+      },
+    ],
+  },
+  {
     name: "Eventezer Admin",
     slug: "eventezer-admin",
     link: "/works/eventezer-admin",

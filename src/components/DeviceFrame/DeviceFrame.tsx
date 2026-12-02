@@ -1,100 +1,33 @@
-import { styled } from "@mui/material";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export type Variant = "mobile" | "tablet";
 
 interface Props {
   variant: Variant;
   children: ReactNode;
+  /** El ancho lo dicta el contenedor (cards) en vez de un ancho fijo. */
+  compact?: boolean;
 }
 
-const FRAME_CONFIG = {
-  mobile: {
-    width: "180px",
-    height: "360px",
-    borderRadius: "32px",
-    notchWidth: "60px",
-    notchHeight: "20px",
-    indicatorWidth: "48px",
-    indicatorHeight: "4px",
-  },
-  tablet: {
-    width: "360px",
-    height: "220px",
-    borderRadius: "16px",
-    notchWidth: "8px",
-    notchHeight: "8px",
-    indicatorWidth: "32px",
-    indicatorHeight: "4px",
-  },
-};
+const sizes: Record<Variant, { fixed: string; fluid: string; screen: string }> =
+  {
+    mobile: { fixed: "w-[220px]", fluid: "w-[32%]", screen: "aspect-[9/19]" },
+    tablet: { fixed: "w-[460px]", fluid: "w-[62%]", screen: "aspect-[4/3]" },
+  };
 
-const Outer = styled("div")<{ variant: Variant }>(({ variant }: { variant: Variant }) => {
-  const cfg = FRAME_CONFIG[variant];
-  const isTablet = variant === "tablet";
-  return `
-    position: relative;
-    width: ${cfg.width};
-    height: ${cfg.height};
-    border: 6px solid #3a3d40;
-    border-radius: ${cfg.borderRadius};
-    background: #1a1d1f;
-    box-shadow:
-      inset 0 0 0 2px #555,
-      0 8px 32px rgba(0,0,0,0.5);
-    display: flex;
-    flex-direction: ${isTablet ? "row" : "column"};
-    align-items: center;
-    justify-content: space-between;
-    padding: ${isTablet ? "0 10px" : "14px 0 10px"};
-    flex-shrink: 0;
-  `;
-});
-
-const Notch = styled("div")<{ variant: Variant }>(({ variant }: { variant: Variant }) => {
-  const cfg = FRAME_CONFIG[variant];
-  return `
-    width: ${cfg.notchWidth};
-    height: ${cfg.notchHeight};
-    background: #3a3d40;
-    border-radius: 999px;
-    flex-shrink: 0;
-  `;
-});
-
-const Screen = styled("div")`
-  flex: 1;
-  height: 100%;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 0;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-`;
-
-const Indicator = styled("div")<{ variant: Variant }>(({ variant }: { variant: Variant }) => {
-  const cfg = FRAME_CONFIG[variant];
-  return `
-    width: ${cfg.indicatorWidth};
-    height: ${cfg.indicatorHeight};
-    background: #3a3d40;
-    border-radius: 999px;
-    flex-shrink: 0;
-  `;
-});
-
-const DeviceFrame = ({ variant, children }: Props) => (
-  <Outer variant={variant}>
-    <Notch variant={variant} />
-    <Screen>{children}</Screen>
-    <Indicator variant={variant} />
-  </Outer>
-);
-
-export default DeviceFrame;
+export default function DeviceFrame({ variant, children, compact }: Props) {
+  const { fixed, fluid, screen } = sizes[variant];
+  return (
+    <div
+      className={`max-w-full flex-none border-4 border-line bg-ink p-1.5 shadow-hard-sm ${
+        compact ? fluid : fixed
+      }`}
+    >
+      <div
+        className={`overflow-hidden bg-surface [&_img]:size-full [&_img]:object-cover [&_img]:object-top ${screen}`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}

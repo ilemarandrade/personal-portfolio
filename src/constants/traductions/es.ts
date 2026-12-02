@@ -15,7 +15,7 @@ const es = {
   contact: {
     first_paragraph:
       "¿Estás buscando un desarrollador que te ayude con tu próximo proyecto?",
-    second_paragrah:
+    second_paragraph:
       "¡Me encantaría saber de ti! Ya sea para un nuevo proyecto, para mejorar o mantener su proyecto o cualquier cosa relacionada con el desarrollo de software, ¡puedo ayudar! ¡Solo contácteme en este formulario o correo electrónico o whatsapp a continuación y comencemos a colaborar!",
     want_to_call_me: "¿QUIERES LLAMARME?",
     can_do_it_by_ws: "Puedes hacerlo por Whatsapp",
@@ -28,6 +28,17 @@ const es = {
     },
   },
   projects: {
+    chef_personal: {
+      first_paragraph: `Un chat con un chef personal, hecho como micro app con su propio repositorio y despliegue. Envías una foto de tus ingredientes, un mensaje o ambos, y el chef lista lo que ve, pregunta por personas, alergias y tiempo, y propone platos con receta completa.
+
+Funciona de punta a punta. El frontend ([repo](https://github.com/ilemarandrade/chef-personal)) sube la foto y mantiene la conversación con un id de hilo. El backend ([módulo](https://github.com/ilemarandrade/api-of-my-personal-projects/tree/master/src/projects/chef)) ejecuta un agente de LangChain con un modelo de visión de OpenAI, búsqueda web con Tavily para datos dudosos, trazas en LangSmith, y limita peticiones y valida tamaño y tipo de las imágenes.
+
+- **Frontend:** Vite, React 19, TypeScript y Tailwind CSS v4, con el mismo sistema de diseño neobrutalista de este portafolio
+- **IA:** agente con LangChain y LangGraph con tool calling, modelo de visión de OpenAI, búsqueda web con Tavily, memoria de conversación por hilo y trazas con LangSmith
+- **Backend:** Express, TypeScript, Multer, rate limiting
+- Las fotos se comprimen en el navegador antes de subirlas con browser-image-compression
+- Español e inglés, temas claro y oscuro, Framer Motion para la entrada`,
+    },
     wallet: {
       first_paragraph:
         "Desarrolle una app web con el fin de registrar ingresos y gastos, tener un seguimiento del historial de los movimientos del usuario y eliminar movimientos erróneos restableciendo el saldo correspondiente, se puede disfrutar de dicho servicio con un simple registro en la plataforma y seguidamente hacer login, además es una app multiidioma el cual posee ingles y español.",
@@ -222,21 +233,73 @@ Utilice vercel para el deploy.
     certification: "Certificaciones",
     technical_test: "Pruebas Técnicas",
   },
-  contact_me: "Contactame",
-  about: "Conoceme",
+  contact_me: "Contáctame",
+  about: "Sobre mí",
   works: "Trabajos",
-  say_hello: " Hola, soy Ilemar👋",
-  nothing_is_imposible: "Nada es Imposible",
-  learn_more_about_me: "Aprende <br/> mas <br/> de mi",
-  my_work: "Mi trabajo",
-  view_all_works: "Revisa<br /> todo mis <br /> trabajos",
-  lets_connect: "Conectemos",
-  what_i_do: "Que hago",
-  web_development: "Desarrollo <br /> Web",
-  test_code: "Test a código",
-  ci_cd: "CI/CD",
-  the_last_personal_project: "Ultimo proyecto",
   dependencies: "Dependencias",
+  the_last_personal_project: "Último proyecto",
+  nav: {
+    main: "Principal",
+    menu: "Menú",
+    close: "Cerrar",
+    language: "Idioma",
+    theme: "Tema",
+    light: "Claro",
+    dark: "Oscuro",
+    system: "Sistema",
+    scroll_top: "Volver arriba",
+    prev: "Anterior",
+    next: "Siguiente",
+  },
+  footer: {
+    nav: "Pie de página",
+    tagline:
+      "Desarrollador de software. Construyo productos web y experimento con agentes de IA.",
+    navigation: "Navegación",
+    elsewhere: "En otros sitios",
+    copyright: "© 2026 Ilemar Andrade · Hecho con Next.js y Tailwind CSS",
+  },
+  home: {
+    eyebrow: "Hola, soy Ilemar Andrade",
+    lead: "Construyo productos web con React, Next.js y TypeScript. Convierto problemas grandes en pequeños desafíos diarios, y ahora experimento con agentes de IA.",
+    cta_works: "Ver mis trabajos",
+    all_works: "Ver todos los trabajos →",
+    see_project: "Ver el proyecto",
+    tech_eyebrow: "Tecnologías",
+    tech_title: "Con qué trabajo",
+    tech_list: "Lista desplazable de tecnologías",
+    cta_eyebrow: "Contacto",
+    cta_title: "¿Tienes un proyecto en mente?",
+    cta_text:
+      "Un producto nuevo, mejorar uno que ya tienes o mantenerlo: cuéntame y lo vemos juntos.",
+    cta_whatsapp: "Escríbeme por WhatsApp ↗",
+    cta_email: "Enviar un correo",
+  },
+  works_page: {
+    projects: "proyectos",
+    lead: "Productos en producción, proyectos personales, pruebas técnicas y los ejercicios con los que me certifiqué.",
+    categories: "Categorías",
+    card_cta: "Ver proyecto →",
+  },
+  detail: {
+    back_works: "← Trabajos",
+    about: "Sobre el proyecto",
+    sheet: "Ficha",
+    category: "Categoría",
+    environment: "Entorno",
+    site: "Sitio",
+    visit: "Visitar sitio ↗",
+    code: "Ver código ↗",
+    preview: "Vista previa ↗",
+    previews: "Vistas",
+    full_pages: "Páginas completas",
+    full_page: "Ver página completa ↗",
+    close: "Cerrar ✕",
+    new_tab: "(se abre en una pestaña nueva)",
+    loading: "Cargando…",
+    mobile: "móvil",
+    tablet: "escritorio",
+  },
 };
 
 export default es;

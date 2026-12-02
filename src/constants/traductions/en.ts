@@ -28,6 +28,17 @@ const en = {
     },
   },
   projects: {
+    chef_personal: {
+      first_paragraph: `A chat with a personal chef, built as a micro app with its own repository and deployment. Send a photo of your ingredients, a message or both, and the chef lists what it sees, asks about people, allergies and time, and proposes dishes with a full recipe.
+
+It works end to end. The frontend ([repo](https://github.com/ilemarandrade/chef-personal)) uploads the photo and keeps the conversation through a thread id. The backend ([module](https://github.com/ilemarandrade/api-of-my-personal-projects/tree/master/src/projects/chef)) runs a LangChain agent with an OpenAI vision model, web search with Tavily for doubtful facts, LangSmith tracing, and rate limiting with size and type checks on uploads.
+
+- **Frontend:** Vite, React 19, TypeScript and Tailwind CSS v4, with the same neo-brutalist design system as this portfolio
+- **AI:** LangChain and LangGraph agent with tool calling, OpenAI vision model, Tavily web search, conversation memory by thread and LangSmith tracing
+- **Backend:** Express, TypeScript, Multer, rate limiting
+- Photos are compressed in the browser before upload with browser-image-compression
+- English and Spanish, light and dark themes, Framer Motion for the entrance`,
+    },
     wallet: {
       first_paragraph:
         "Develop a web app in order to record income and expenses, keep track of the user's movement history and eliminate erroneous movements by restoring the corresponding balance, you can enjoy this service with a simple registration on the platform and then login, It is also a multilanguage app which has English and Spanish.",
@@ -221,21 +232,73 @@ Use vercel for deploy.`,
     certification: "Certifications",
     technical_test: "Technical Test",
   },
-  contact_me: "Get it touch",
+  contact_me: "Contact me",
   about: "About",
   works: "Works",
-  say_hello: " Hi, I'm Ilemar👋",
-  nothing_is_imposible: "Nothing is imposible",
-  learn_more_about_me: "Learn <br/> More <br/> About me",
-  my_work: "My work",
-  view_all_works: "View <br /> All My <br /> Works",
-  lets_connect: "Let's connect",
-  what_i_do: "What I do",
-  web_development: "Web <br /> Development",
-  test_code: "Test Code",
-  ci_cd: "CI/CD",
-  the_last_personal_project: "The last project",
   dependencies: "Dependencies",
+  the_last_personal_project: "Latest project",
+  nav: {
+    main: "Main",
+    menu: "Menu",
+    close: "Close",
+    language: "Language",
+    theme: "Theme",
+    light: "Light",
+    dark: "Dark",
+    system: "System",
+    scroll_top: "Back to top",
+    prev: "Previous",
+    next: "Next",
+  },
+  footer: {
+    nav: "Footer",
+    tagline:
+      "Software developer. I build web products and experiment with AI agents.",
+    navigation: "Navigation",
+    elsewhere: "Elsewhere",
+    copyright: "© 2026 Ilemar Andrade · Built with Next.js and Tailwind CSS",
+  },
+  home: {
+    eyebrow: "Hi, I'm Ilemar Andrade",
+    lead: "I build web products with React, Next.js and TypeScript. I turn big problems into small daily challenges, and now I experiment with AI agents.",
+    cta_works: "See my work",
+    all_works: "See all work →",
+    see_project: "See the project",
+    tech_eyebrow: "Technologies",
+    tech_title: "What I work with",
+    tech_list: "Scrollable list of technologies",
+    cta_eyebrow: "Contact",
+    cta_title: "Got a project in mind?",
+    cta_text:
+      "A new product, improving one you already have or keeping it running: tell me and we'll figure it out together.",
+    cta_whatsapp: "Message me on WhatsApp ↗",
+    cta_email: "Send an email",
+  },
+  works_page: {
+    projects: "projects",
+    lead: "Production products, personal projects, technical tests and the exercises I got certified with.",
+    categories: "Categories",
+    card_cta: "See project →",
+  },
+  detail: {
+    back_works: "← Works",
+    about: "About the project",
+    sheet: "Details",
+    category: "Category",
+    environment: "Environment",
+    site: "Site",
+    visit: "Visit site ↗",
+    code: "View code ↗",
+    preview: "Live preview ↗",
+    previews: "Previews",
+    full_pages: "Full pages",
+    full_page: "View full page ↗",
+    close: "Close ✕",
+    new_tab: "(opens in a new tab)",
+    loading: "Loading…",
+    mobile: "mobile",
+    tablet: "desktop",
+  },
 };
 
 export default en;
