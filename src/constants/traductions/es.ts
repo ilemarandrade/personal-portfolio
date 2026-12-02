@@ -29,13 +29,14 @@ const es = {
   },
   projects: {
     chef_personal: {
-      first_paragraph: `Una micro app con su propio repositorio y despliegue: haz una foto de los ingredientes que tienes y obtén una receta paso a paso.
+      first_paragraph: `Un chat con un chef personal, hecho como micro app con su propio repositorio y despliegue. Envías una foto de tus ingredientes, un mensaje o ambos, y el chef lista lo que ve, pregunta por personas, alergias y tiempo, y propone platos con receta completa.
 
-Por ahora funciona con datos de ejemplo, sin llamar a ninguna IA; el flujo está listo para que un modelo con visión detecte los ingredientes y un LLM proponga la receta.
+Funciona de punta a punta. El frontend ([repo](https://github.com/ilemarandrade/chef-personal)) sube la foto y mantiene la conversación con un id de hilo. El backend ([módulo](https://github.com/ilemarandrade/api-of-my-personal-projects/tree/master/src/projects/chef)) ejecuta un agente de LangChain con un modelo de visión de OpenAI, búsqueda web con Tavily para datos dudosos, trazas en LangSmith, y limita peticiones y valida tamaño y tipo de las imágenes.
 
-- Vite, React 19 y Tailwind CSS v4
-- El mismo sistema de diseño de este portafolio
-- Español e inglés, temas claro y oscuro`,
+- **Frontend:** Vite, React 19, TypeScript y Tailwind CSS v4, con el mismo sistema de diseño neobrutalista de este portafolio
+- **Backend:** Express, TypeScript, LangChain, LangGraph, OpenAI, Tavily, Multer
+- Las fotos se comprimen en el navegador antes de subirlas con browser-image-compression
+- Español e inglés, temas claro y oscuro, Framer Motion para la entrada`,
     },
     wallet: {
       first_paragraph:
