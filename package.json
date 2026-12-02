@@ -25,6 +25,7 @@
     "react-dom": "18.2.0",
     "react-hook-form": "^7.42.1",
     "react-markdown": "^10.1.0",
+    "styled-jsx": "^5.1.7",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "yup": "^0.32.11"
