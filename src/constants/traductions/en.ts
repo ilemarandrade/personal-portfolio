@@ -34,7 +34,8 @@ const en = {
 It works end to end. The frontend ([repo](https://github.com/ilemarandrade/chef-personal)) uploads the photo and keeps the conversation through a thread id. The backend ([module](https://github.com/ilemarandrade/api-of-my-personal-projects/tree/master/src/projects/chef)) runs a LangChain agent with an OpenAI vision model, web search with Tavily for doubtful facts, LangSmith tracing, and rate limiting with size and type checks on uploads.
 
 - **Frontend:** Vite, React 19, TypeScript and Tailwind CSS v4, with the same neo-brutalist design system as this portfolio
-- **Backend:** Express, TypeScript, LangChain, LangGraph, OpenAI, Tavily, Multer
+- **AI:** LangChain and LangGraph agent with tool calling, OpenAI vision model, Tavily web search, conversation memory by thread and LangSmith tracing
+- **Backend:** Express, TypeScript, Multer, rate limiting
 - Photos are compressed in the browser before upload with browser-image-compression
 - English and Spanish, light and dark themes, Framer Motion for the entrance`,
     },

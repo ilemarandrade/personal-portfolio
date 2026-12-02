@@ -34,7 +34,8 @@ const es = {
 Funciona de punta a punta. El frontend ([repo](https://github.com/ilemarandrade/chef-personal)) sube la foto y mantiene la conversación con un id de hilo. El backend ([módulo](https://github.com/ilemarandrade/api-of-my-personal-projects/tree/master/src/projects/chef)) ejecuta un agente de LangChain con un modelo de visión de OpenAI, búsqueda web con Tavily para datos dudosos, trazas en LangSmith, y limita peticiones y valida tamaño y tipo de las imágenes.
 
 - **Frontend:** Vite, React 19, TypeScript y Tailwind CSS v4, con el mismo sistema de diseño neobrutalista de este portafolio
-- **Backend:** Express, TypeScript, LangChain, LangGraph, OpenAI, Tavily, Multer
+- **IA:** agente con LangChain y LangGraph con tool calling, modelo de visión de OpenAI, búsqueda web con Tavily, memoria de conversación por hilo y trazas con LangSmith
+- **Backend:** Express, TypeScript, Multer, rate limiting
 - Las fotos se comprimen en el navegador antes de subirlas con browser-image-compression
 - Español e inglés, temas claro y oscuro, Framer Motion para la entrada`,
     },
